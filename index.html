@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRISMA - Dokumentasi & Simulator</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-text {
+            background: linear-gradient(to right, #0d9488, #0891b2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .step-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 20px;
+            width: 2px;
+            background: #e2e8f0;
+            z-index: 0;
+        }
+    </style>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teal: { 50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 700: '#0f766e', 900: '#134e4a' },
+                        slate: { 850: '#1e293b' } 
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-teal-200 selection:text-teal-900">
+
+    <!-- NAVBAR -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md border-b border-slate-200 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="bg-teal-50 p-2 rounded-lg border border-teal-100">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-teal-600"></i>
+                    </div>
+                    <div>
+                        <span class="font-bold text-xl tracking-tight text-slate-900 block leading-none">PRISMA</span>
+                        <span class="text-[10px] font-bold text-slate-500 tracking-widest uppercase">Health Chain System</span>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#latar-belakang" class="hover:text-teal-600 transition-colors">Latar Belakang</a>
+                    <a href="#teknologi" class="hover:text-teal-600 transition-colors">Teknologi</a>
+                    <a href="#panduan" class="hover:text-teal-600 transition-colors">Panduan</a>
+                    <a href="https://prisma-rdk-simulator.vercel.app/" target="_blank" class="bg-teal-600 hover:bg-teal-700 text-white px-5 py-2.5 rounded-full transition-all shadow-lg shadow-teal-500/20 flex items-center gap-2">
+                        <i data-lucide="play-circle" class="w-4 h-4"></i> Buka Simulator
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="pt-32 pb-20 overflow-hidden relative">
+        <div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-teal-100/40 via-transparent to-transparent -z-10"></div>
+        
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-xs font-bold uppercase tracking-wide mb-6 animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-teal-500"></span> Live Prototype v2.1
+            </div>
+            <h1 class="text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight">
+                Platform Resep Interkoneksi <br/>
+                <span class="gradient-text">Sistem Manajemen Antibiotik</span>
+            </h1>
+            <p class="text-xl text-slate-600 mb-10 max-w-3xl mx-auto leading-relaxed">
+                Inovasi sistem pengawasan distribusi antibiotik berbasis <b>Blockchain</b> dan integrasi <b>SATUSEHAT</b> untuk mencegah krisis resistensi antimikroba (AMR) di Indonesia.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://prisma-rdk-simulator.vercel.app/" target="_blank" class="px-8 py-4 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl transition-all shadow-xl shadow-teal-500/20 transform hover:-translate-y-1 flex items-center justify-center gap-2 text-lg">
+                    <i data-lucide="zap" class="w-5 h-5"></i>
+                    Jalankan Simulator
+                </a>
+                <a href="#panduan" class="px-8 py-4 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold rounded-xl transition-all flex items-center justify-center gap-2 text-lg">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                    Pelajari Cara Kerja
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS & PROBLEM SECTION -->
+    <section id="latar-belakang" class="py-20 bg-white border-y border-slate-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-3xl font-bold text-slate-900 mb-6">Mengapa PRISMA Dibutuhkan?</h2>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        Resistensi Antimikroba (AMR) adalah ancaman kesehatan global. Di Indonesia, data surveilans menunjukkan tren yang mengkhawatirkan akibat distribusi antibiotik yang tidak terkontrol.
+                    </p>
+                    <ul class="space-y-4 mt-6">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="alert-triangle" class="w-6 h-6 text-red-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-slate-800">59% Resistensi E. Coli</span>
+                                <p class="text-sm text-slate-500">Terhadap antibiotik lini ketiga (SINAR PAMKI, 2025).</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-6 h-6 text-orange-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-slate-800">70% Apotek Menjual Bebas</span>
+                                <p class="text-sm text-slate-500">Masih melayani pembelian antibiotik tanpa resep dokter.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="repeat" class="w-6 h-6 text-blue-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="font-bold text-slate-800">Celah "Double Spending"</span>
+                                <p class="text-sm text-slate-500">Resep kertas/digital statis dapat ditebus berulang kali di apotek berbeda.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-slate-50 p-8 rounded-2xl border border-slate-200 relative">
+                    <div class="absolute -top-4 -right-4 bg-white p-3 rounded-lg shadow-lg border border-slate-100">
+                        <i data-lucide="activity" class="w-8 h-8 text-teal-600"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-4 text-slate-800">Solusi PRISMA</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="bg-teal-100 p-1.5 rounded-md"><i data-lucide="lock" class="w-4 h-4 text-teal-700"></i></div>
+                                <span class="font-bold text-slate-700">Immutable Ledger</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Setiap transaksi (Produksi, Resep, Dispensing) tercatat permanen dan tidak dapat dimanipulasi.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-200 shadow-sm">
+                            <div class="flex items-center gap-3 mb-2">
+                                <div class="bg-indigo-100 p-1.5 rounded-md"><i data-lucide="cpu" class="w-4 h-4 text-indigo-700"></i></div>
+                                <span class="font-bold text-slate-700">Smart Contract</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Logika otomatis yang memvalidasi resep dan mencegah penebusan ganda (Double Spending) secara real-time.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH ARCHITECTURE -->
+    <section id="teknologi" class="py-20 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900">Arsitektur Hybrid (Privacy-Preserved)</h2>
+                <p class="text-slate-600 mt-4 max-w-2xl mx-auto">
+                    PRISMA memisahkan data sensitif pasien dengan data transaksi publik untuk mematuhi regulasi privasi medis.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- ON CHAIN -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center gap-4 mb-6 border-b border-slate-100 pb-4">
+                        <div class="p-3 bg-teal-100 rounded-full text-teal-600"><i data-lucide="link" class="w-6 h-6"></i></div>
+                        <div>
+                            <h3 class="font-bold text-xl text-slate-800">On-Chain (Blockchain)</h3>
+                            <p class="text-xs text-slate-500 uppercase tracking-wide">Transparan & Publik</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-500"></i> Hash Transaksi (Bukti Integritas)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-500"></i> Status Resep (Active/Redeemed)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-500"></i> ID Obat & Batch Produksi</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-teal-500"></i> Timestamp & Aktor (Public Key)</li>
+                    </ul>
+                </div>
+
+                <!-- OFF CHAIN -->
+                <div class="bg-white p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center gap-4 mb-6 border-b border-slate-100 pb-4">
+                        <div class="p-3 bg-slate-100 rounded-full text-slate-600"><i data-lucide="database" class="w-6 h-6"></i></div>
+                        <div>
+                            <h3 class="font-bold text-xl text-slate-800">Off-Chain (Secure DB/IPFS)</h3>
+                            <p class="text-xs text-slate-500 uppercase tracking-wide">Enkripsi & Privat</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-sm text-slate-600">
+                        <li class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-slate-400"></i> Nama Lengkap Pasien</li>
+                        <li class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-slate-400"></i> NIK (Integrasi SATUSEHAT)</li>
+                        <li class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-slate-400"></i> Detail Diagnosis Medis</li>
+                        <li class="flex items-center gap-2"><i data-lucide="lock" class="w-4 h-4 text-slate-400"></i> Catatan Klinis Sensitif Lainnya</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-8 p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-4">
+                <i data-lucide="wifi-off" class="w-6 h-6 text-amber-600 mt-1"></i>
+                <div>
+                    <h4 class="font-bold text-amber-800">Fitur Offline-First</h4>
+                    <p class="text-sm text-amber-700 mt-1">
+                        Sistem dirancang untuk Puskesmas di daerah 3T (Tertinggal, Terdepan, Terluar). Data transaksi disimpan di <i>Local Storage</i> dan otomatis tersinkronisasi ke server pusat saat koneksi internet tersedia kembali.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USER GUIDE -->
+    <section id="panduan" class="py-20 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <h2 class="text-3xl font-bold text-slate-900 text-center mb-16">Panduan Simulasi</h2>
+            
+            <div class="relative pl-8 space-y-12 step-line">
+                
+                <!-- STEP 1 -->
+                <div class="relative">
+                    <div class="absolute -left-[42px] top-0 w-10 h-10 bg-blue-100 rounded-full border-4 border-white flex items-center justify-center text-blue-600 font-bold z-10">1</div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i data-lucide="factory" class="w-6 h-6 text-blue-600"></i>
+                            <h3 class="text-xl font-bold text-slate-800">Input Produksi (Hulu)</h3>
+                        </div>
+                        <p class="text-slate-600 mb-4">
+                            Login sebagai <b>Produsen Farmasi</b>. Daftarkan batch antibiotik baru ke dalam blockchain. Ini menciptakan "Digital Twin" dari obat fisik.
+                        </p>
+                        <div class="bg-slate-50 p-3 rounded text-xs font-mono text-slate-500">
+                            Aksi: Menu Input Produksi -> Pilih Obat -> Generate Batch Hash
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="relative">
+                    <div class="absolute -left-[42px] top-0 w-10 h-10 bg-green-100 rounded-full border-4 border-white flex items-center justify-center text-green-600 font-bold z-10">2</div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i data-lucide="stethoscope" class="w-6 h-6 text-green-600"></i>
+                            <h3 class="text-xl font-bold text-slate-800">Penerbitan E-Resep</h3>
+                        </div>
+                        <p class="text-slate-600 mb-4">
+                            Login sebagai <b>Dokter</b>. Masukkan NIK Pasien (Simulasi SATUSEHAT) dan resepkan antibiotik. Data pasien akan dienkripsi off-chain, menghasilkan Hash Unik (Token Resep).
+                        </p>
+                        <div class="bg-slate-50 p-3 rounded text-xs font-mono text-slate-500">
+                            Aksi: Menu E-Resep -> Input NIK & Nama -> Enkripsi & Terbitkan
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="relative">
+                    <div class="absolute -left-[42px] top-0 w-10 h-10 bg-purple-100 rounded-full border-4 border-white flex items-center justify-center text-purple-600 font-bold z-10">3</div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i data-lucide="store" class="w-6 h-6 text-purple-600"></i>
+                            <h3 class="text-xl font-bold text-slate-800">Dispensing & Verifikasi</h3>
+                        </div>
+                        <p class="text-slate-600 mb-4">
+                            Login sebagai <b>Apoteker</b>. Masukkan ID Resep dari dokter. Sistem akan menjalankan Smart Contract untuk memeriksa:
+                        </p>
+                        <ul class="list-disc list-inside text-sm text-slate-600 mb-4 pl-4">
+                            <li>Apakah tanda tangan dokter valid?</li>
+                            <li>Apakah resep sudah pernah ditebus (Double Spending Check)?</li>
+                        </ul>
+                        <div class="bg-slate-50 p-3 rounded text-xs font-mono text-slate-500">
+                            Aksi: Menu Farmasi -> Input ID Resep -> Verifikasi -> Konfirmasi Penyerahan
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="relative">
+                    <div class="absolute -left-[42px] top-0 w-10 h-10 bg-slate-100 rounded-full border-4 border-white flex items-center justify-center text-slate-600 font-bold z-10">4</div>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i data-lucide="database" class="w-6 h-6 text-slate-600"></i>
+                            <h3 class="text-xl font-bold text-slate-800">Audit Ledger</h3>
+                        </div>
+                        <p class="text-slate-600 mb-4">
+                            Lihat semua transaksi di menu <b>Data Transaksi</b>. Anda akan melihat blok-blok yang saling terhubung (Linked List) secara kriptografi.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FOOTER -->
+    <section class="py-20 bg-slate-900 text-white text-center">
+        <div class="max-w-4xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-6">Siap Mencoba Demonstrasi?</h2>
+            <p class="text-slate-400 mb-10 text-lg">
+                Simulator ini berjalan sepenuhnya di browser Anda. Tidak perlu instalasi, wallet crypto, atau konfigurasi rumit.
+            </p>
+            <a href="https://prisma-rdk-simulator.vercel.app/" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 bg-teal-500 hover:bg-teal-400 text-slate-900 font-bold rounded-xl transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1 text-lg">
+                <i data-lucide="rocket" class="w-6 h-6"></i>
+                Buka Simulator PRISMA v2.1
+            </a>
+            <p class="mt-8 text-xs text-slate-500">
+                Dikembangkan oleh Ahmad Muqorrobin (G1A025174) untuk RDK UGM 1447 H.
+            </p>
+        </div>
+    </section>
+
+    <!-- Initialize Lucide Icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
